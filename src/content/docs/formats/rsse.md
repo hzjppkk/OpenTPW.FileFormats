@@ -67,7 +67,7 @@ The format of the string table is as follows:
 
 The first entry within this table will typically contain a list of null-terminated strings, one after another, that are used within the file (if any).  The remaining entries will simply be variable names.
 
-The game's loader (`0x554E40` in the Traditional Chinese `TP.exe`, built 1999-11-16) reads the
+The game's loader (`0x5587f0` in the English `TP.exe`, built 1999-10-25) reads the
 header, the code and the string block, and does not read the variable names. A running script is a
 `0xF4`-byte instance; saves store these instances in their RSSE module (see [saves](/formats/saves/)).
 All 308 scripts in the game load with this layout.

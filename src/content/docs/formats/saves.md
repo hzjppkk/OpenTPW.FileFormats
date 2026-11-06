@@ -20,7 +20,7 @@ The layout below was checked on:
 - eleven saves from a later build (build stamp March 17 2000), covering all four levels.
 
 Every one of them ends each module exactly on its tag, and the data ends exactly after the last
-module. Addresses refer to the Traditional Chinese `TP.exe` (built 1999-11-16).
+module. Addresses refer to the English `TP.exe` (US and European releases are identical, built 1999-10-25).
 
 ## File format
 
@@ -54,8 +54,8 @@ about 1.6 MB.
 
 ## Decompressed data
 
-The data is a sequence of **modules**, read by `0x414FF0` in the order below. There are no field
-names or sizes in the file (the name argument of the per-field helper `0x416AB0` is unused), so
+The data is a sequence of **modules**, read by `0x415270` in the order below. There are no field
+names or sizes in the file (the name argument of the per-field helper `0x416e10` is unused), so
 every module has to be read field by field the way the game does.
 
 All but the first and last module end with a 4-byte **tag**, which the game checks ("The ... module
@@ -161,7 +161,7 @@ map child and 2 bytes map parent.
 A **history** is 4 bytes current entry, 4 bytes entry count, 1 byte wrapped around, a temporary
 value, then entry count values.
 
-**Object** (model 3, loader `0x4D8E20`), after the 8 bytes every thing starts with:
+**Object** (model 3, loader `0x4db7d0`), after the 8 bytes every thing starts with:
 
 - 4 bytes angle (0, 90, 180 or 270); 2 bytes type id - the `Info.Id` of its [`.sam`](/formats/sam/);
   8 × 4 bytes; 4 bytes mesh instance; 2 bytes flags; 33 × (2 bytes, 2 bytes) names.
@@ -182,7 +182,7 @@ value, then entry count values.
 
 In the saves checked, every object's type id is a level's `.sam` `Info.Id`.
 
-**Park analyser** (model 13, loader `0x4C35D0`), after the 8 bytes every thing starts with:
+**Park analyser** (model 13, loader `0x4c5d70`), after the 8 bytes every thing starts with:
 
 - 5 × 4 bytes (map squares per cell, grid and map sizes); 1024 grid cells of 61 bytes.
 - 4 histories of 2-byte values (2-byte temporary); 6 × 5 bytes; 18 histories of 4-byte values

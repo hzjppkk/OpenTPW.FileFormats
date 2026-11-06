@@ -6,8 +6,8 @@ Each level's ground is the heightfield inside `levels/<level>/terrain/base.md2` 
 The lobby's `Base.MD2` has one too. It is an ordinary `.md2` model with one extra block, found
 through the pointer at header offset **0x6C** (a file offset).
 
-The game loads it from `%s\Terrain\base.md2` in `0x44F710`. Addresses refer to the Traditional
-Chinese `TP.exe` (built 1999-11-16). Checked on every level of that release.
+The game loads it from `%s\Terrain\base.md2` in `0x4504c0`. Addresses refer to the English `TP.exe`
+(US and European releases are identical, built 1999-10-25). Checked on every level of the Traditional Chinese release.
 
 ## File Format
 
@@ -15,7 +15,7 @@ The block is 0x30 bytes:
 
 | Offset | Size          | Description                                                     |
 | ------ | ------------- | --------------------------------------------------------------- |
-| 0x04   | 2 bytes       | Corner count, `(W + 1) × (D + 1)` (`0x44F970`)                  |
+| 0x04   | 2 bytes       | Corner count, `(W + 1) × (D + 1)` (`0x450950`)                  |
 | 0x06   | 2 bytes       | Cell count, `W × D`                                             |
 | 0x10   | 2 × 4 bytes   | Cell size along X and along Z, floats (`10` in every level)     |
 | 0x18   | 2 × 4 bytes   | Width `W` and depth `D` in cells (`96 × 85` in every level)     |
