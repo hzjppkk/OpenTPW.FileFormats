@@ -6,7 +6,7 @@ An animation is a separate MD2 file whose tracks refer to nodes of a base [MD2 m
 
 ## Files and time
 
-Sources: `FUN_00461f10 (US 0x461f10)` for file lookup, `FUN_00472c60 (US 0x472c60)` for time, and `FUN_00472f60 (US 0x472f60)` for slot selection.
+Sources: `0x461f10` for file lookup, `0x472c60` for time, and `0x472f60` for slot selection.
 
 The slot letters in order are `C D I L S M E U W B R O`; slot `0xC` means no animation. For model `<name>.md2` and slot `M`, the numbered clips are `<name>M1.md2`, `<name>M2.md2`, and so on. Clip indices are zero-based in memory, but filenames are one-based. The loader collects consecutive numbered files and stops at the first missing number. Only when `M1` is missing does it try the single unnumbered `<name>M.md2`; it does not use that fallback after finding numbered clips. File lookup is case-insensitive, including names inside archives.
 
@@ -57,7 +57,7 @@ Hidden-node references are separate from visibility tracks. The reader can bind 
 
 ## Transforms and visibility
 
-Source: `FUN_00471860 (US 0x471860)` and the linked evaluator.
+Source: `0x471860` and the linked evaluator.
 
 The reader applies visibility, vertices, rotation, scale, and translation in that order; it then evaluates UVs and resolves world transforms. Rotation, scale and path key searches choose the last key at or before the current frame and the following key. Before the first key they leave that component unchanged; after the last they hold it. The interpolation fraction is clamped to `[0, 1]` and is zero if the two frame numbers are equal.
 
@@ -69,7 +69,7 @@ Visibility entries are signed 16-bit values. Their absolute value is a frame; po
 
 ## Packed vertex keys
 
-Source: `FUN_004714a0 (US 0x4714a0)` and the full-data animation parse described above.
+Source: `0x4714a0` and the full-data animation parse described above.
 
 With `0x1000` and without `0x4000`, the vertex block is:
 
@@ -91,6 +91,6 @@ With both `0x1000` and `0x4000`, the vertex block has `u32 source-index table of
 
 ## Texture-coordinate keys
 
-Source: `FUN_004745c0 (US 0x4745c0)` and the full-data animation parse described above.
+Source: `0x4745c0` and the full-data animation parse described above.
 
 The UV block contains five `u32` values: coordinate count, offset of per-coordinate ranges, total key count, offset of `u16` frames, and offset of float2 values. Each range is `u16 start index, u16 count`; the range selects entries in both key arrays. Coordinates are in expanded-vertex order. For each coordinate the reader searches for the first key after the current whole frame, interpolates from the previous key using the fractional frame, holds the first before its frame, and holds the last after it. A zero-length or invalid range is not evaluated by the reader.

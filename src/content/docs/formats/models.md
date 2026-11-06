@@ -44,7 +44,7 @@ A node's world transform is its local matrix multiplied by its parent's world ma
 
 ## Mesh records and geometry
 
-Source: full-data parse with the model reader linked above; individual unknown fields are left unidentified. The UV upload is also associated with `FUN_00580530 (US 0x580530)`.
+Source: full-data parse with the model reader linked above; individual unknown fields are left unidentified. The UV upload is also associated with `0x580530`.
 
 After the common node prefix, a `0xA0`-byte mesh record contains (source: model reader):
 

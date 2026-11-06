@@ -17,7 +17,7 @@ Each frame follows in order: encoded byte count (i32), width and height (u16 eac
 
 ## ESP sequence descriptors
 
-The sequence loader is Traditional Chinese `0x53d3b0`. Supported descriptors are 334 or 350 bytes.
+The sequence loader is `0x540d90`. Supported descriptors are 334 or 350 bytes.
 
 | Offset | Size | Meaning |
 | --- | --- | --- |
@@ -27,4 +27,4 @@ The sequence loader is Traditional Chinese `0x53d3b0`. Supported descriptors are
 | 270 | 16 × 4 | Sequence descriptors |
 | 334 | 0 or 16 | Optional trailing metadata, meaning not yet established |
 
-Each descriptor is a u16 first frame, u8 frame count and u8 directional flag. For a directional sequence, the selected texture frame is `first + frame + frameCount * (direction & 7)`; otherwise it is `first + frame` (Traditional Chinese `0x53e9d0`).
+Each descriptor is a u16 first frame, u8 frame count and u8 directional flag. For a directional sequence, the selected texture frame is `first + frame + frameCount * (direction & 7)`; otherwise it is `first + frame` (`0x5423a0`).
