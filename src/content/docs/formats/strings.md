@@ -7,8 +7,8 @@ and the [fonts](/formats/fonts/). The game finds them by number through the fold
 [resource index](/formats/resources/).
 
 The details below were checked on every file of the English (European release, built 1999-10-25),
-Traditional Chinese (built 1999-11-16) and Simplified Chinese releases. Addresses refer to the
-Traditional Chinese `TP.exe`.
+Traditional Chinese (built 1999-11-16) and Simplified Chinese releases. Addresses refer to the English `TP.exe` (US and
+European releases are identical, built 1999-10-25).
 
 ## Encoding
 
@@ -43,7 +43,7 @@ single-byte code:
 - lead byte `l`, trail byte `t` - character `(255 - L) + (l - (256 - L)) * 255 + (t - 1)`
 
 With `L = 0` (English) every code is a single byte and the formula reduces to `c - 1`. The game
-computes the same thing in `0x6AB2B0`. Every string of all three releases decodes with no code out
+computes the same thing in `0x6b0510`. Every string of all three releases decodes with no code out
 of range, and the text reads correctly - `UITEXT.str` string 7 is "Resume Game", "繼續遊戲" and
 "继续游戏".
 

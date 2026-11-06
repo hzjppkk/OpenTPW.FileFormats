@@ -6,8 +6,8 @@ The game's interface text is drawn with bitmap fonts, `Language/<language>/*.bf4
 its own set, numbered in the folder's [resource index](/formats/resources/).
 
 Checked on every font of the English (European release, built 1999-10-25), Traditional Chinese
-(built 1999-11-16) and Simplified Chinese releases. Addresses refer to the Traditional Chinese
-`TP.exe`.
+(built 1999-11-16) and Simplified Chinese releases. Addresses refer to the English `TP.exe` (US and European
+releases are identical, built 1999-10-25).
 
 ## File Format
 
@@ -73,7 +73,7 @@ then moves by the advance.
 
 ## How the game picks a font
 
-Code does not name a font file. It asks for one of 13 **font slots** (`0x483D20`, slot 0 to 12), and
+Code does not name a font file. It asks for one of 13 **font slots** (`0x485a70`, slot 0 to 12), and
 the slot is looked up in one of four **sets**. The table is filled at startup from the resource
 index by `0x419390`, and the set in use is stored at `0x786DEC`. It starts as 1 (`0x4191F0`) and is
 still 1 in the running game at 640x480; what would change it has not been found.
@@ -98,5 +98,5 @@ The table is filled by resource ID, and the IDs are those of the Chinese release
 release numbers its fonts differently - see the [resource index](/formats/resources/)). `GAME6`,
 `GAME7AA`, `GAME9AA`, `COURIER8` and `DATEMED` are in the data but not in this table.
 
-For example, the lobby's button labels are slot 5 (set up in `0x4A4010`), so at 640x480 they are
+For example, the lobby's button labels are slot 5 (set up in `0x4a6580`), so at 640x480 they are
 drawn in `TITLEMED.bf4`.

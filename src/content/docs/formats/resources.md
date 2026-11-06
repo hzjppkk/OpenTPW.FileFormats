@@ -7,7 +7,7 @@ Each language folder, `Language/<language>/`, has a `residx.dat` that gives ever
 for resources by these numbers, not by file name.
 
 Checked on the English (European release, built 1999-10-25), Traditional Chinese (built 1999-11-16)
-and Simplified Chinese releases. Addresses refer to the Traditional Chinese `TP.exe`.
+and Simplified Chinese releases. Addresses refer to the English `TP.exe` (US and European releases are identical, built 1999-10-25).
 
 ## File Format
 
@@ -44,7 +44,7 @@ The string table IDs are the same in all three releases. The font IDs are not: t
 has no `DATE*` fonts, so its `POSTCARD.bf4` is `0x418` rather than `0x41C`. Look fonts up by name,
 or by the IDs of the release at hand.
 
-String tables, loaded at startup by `0x419390`:
+String tables, loaded at startup by `0x419710`:
 
 | ID      | File                  | ID      | File                   |
 | ------- | --------------------- | ------- | ---------------------- |
